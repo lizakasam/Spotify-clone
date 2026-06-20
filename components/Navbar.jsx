@@ -18,7 +18,7 @@ export default function Navbar() {
         <ChevronRight />
       </div>
       {/*centre home button*/}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 ">
         <div className="p-3 rounded-full bg-zinc-800">
           <Home className="text-zinc-400" />
         </div>
