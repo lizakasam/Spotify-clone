@@ -3,7 +3,10 @@ import { Play } from "lucide-react";
 
 export default function SongCard(props) {
   return (
-    <div className="p-4 rounded-lg hover:bg-zinc-700 transition-all duration-300 cursor-pointer group">
+    <div
+      onClick={props.onClick}
+      className="p-4 rounded-lg hover:bg-zinc-700 transition-all duration-300 cursor-pointer group"
+    >
       <div className="relative">
         <Image
           src={props.image}
