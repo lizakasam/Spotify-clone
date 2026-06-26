@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Library from "@/components/YourLibrary";
+import Library from "@/components/Homepage";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
