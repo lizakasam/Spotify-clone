@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Songcard from "./Songcard";
 import Player from "./BottomPlayer";
 import PlaylistCard from "./PlaylistCard";
@@ -33,32 +33,23 @@ export default function Library() {
       image: "/covers/dark-red.jpg",
     },
   ];
-  const songs = [
-    {
-      id: 1,
-      title: "The Abyss",
-      artist: "The Weeknd",
-      image: "/covers/abyss.jpg",
-    },
-    {
-      id: 2,
-      title: "Is There Someone Else?",
-      artist: "The Weeknd",
-      image: "/covers/is-there-someone-else.jpg",
-    },
-    {
-      id: 3,
-      title: "The Color Violet",
-      artist: "Tory Lanez",
-      image: "/covers/color-violet.jpg",
-    },
-    {
-      id: 4,
-      title: "Dark Red",
-      artist: "Steve Lacy",
-      image: "/covers/dark-red.jpg",
-    },
-  ];
+  async function fetchSongs() {
+    try {
+      const res = await fetch("/api/songs");
+
+      const data = await res.json();
+
+      if (data.success) {
+        setSongs(data.songs);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  const [songs, setSongs] = useState([]);
+  useEffect(() => {
+    fetchSongs();
+  }, []);
   return (
     <div className="h-screen bg-black text-white overflow-hidden">
       <div className="flex h-[calc(100vh-96px)] gap-2 p-2">
@@ -97,10 +88,10 @@ export default function Library() {
             <div className="grid grid-cols-4 gap-4 mt-4">
               {songs.map((song) => (
                 <Songcard
-                  key={song.id}
+                  key={song._id}
                   title={song.title}
                   artist={song.artist}
-                  image={song.image}
+                  image={song.cover}
                   onClick={() => setCurrentSong(song)}
                 />
               ))}
