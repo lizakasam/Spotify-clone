@@ -21,7 +21,7 @@ export default function Player({ currentSong }) {
         {currentSong ? (
           <>
             <Image
-              src={currentSong.image}
+              src={currentSong.cover}
               alt={currentSong.title}
               width={56}
               height={56}

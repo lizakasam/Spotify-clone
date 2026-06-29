@@ -6,8 +6,9 @@ import PlaylistCard from "./PlaylistCard";
 import SongSection from "./SongSection";
 import { Plus, Search, ArrowDownWideNarrow } from "lucide-react";
 
-export default function Library() {
+export default function Library({ search }) {
   const [currentSong, setCurrentSong] = useState(null);
+
   const playlists = [
     {
       id: 1,
@@ -47,6 +48,12 @@ export default function Library() {
     }
   }
   const [songs, setSongs] = useState([]);
+  const filteredSongs = songs.filter((song) => {
+    return (
+      song.title.toLowerCase().includes(search.toLowerCase()) ||
+      song.artist.toLowerCase().includes(search.toLowerCase())
+    );
+  });
   useEffect(() => {
     fetchSongs();
   }, []);
@@ -86,15 +93,21 @@ export default function Library() {
         <div className="bg-zinc-800 flex-1 rounded-xl p-4 overflow-y-auto">
           <SongSection title="Trending Songs">
             <div className="grid grid-cols-4 gap-4 mt-4">
-              {songs.map((song) => (
-                <Songcard
-                  key={song._id}
-                  title={song.title}
-                  artist={song.artist}
-                  image={song.cover}
-                  onClick={() => setCurrentSong(song)}
-                />
-              ))}
+              {filteredSongs.length === 0 ? (
+                <p className="text-gray-400 mt-8 text-center">
+                  No songs found.
+                </p>
+              ) : (
+                filteredSongs.map((song) => (
+                  <Songcard
+                    key={song._id}
+                    title={song.title}
+                    artist={song.artist}
+                    image={song.cover}
+                    onClick={() => setCurrentSong(song)}
+                  />
+                ))
+              )}
             </div>
           </SongSection>
         </div>
