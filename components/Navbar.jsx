@@ -11,7 +11,7 @@ import SearchDropdown from "./SearchDropdown";
 import { usePlayer } from "@/context/PlayerContext";
 
 export default function Navbar() {
-  const { search, setSearch } = usePlayer();
+  const { songs, search, setSearch, setCurrentSong } = usePlayer();
   return (
     <nav className="flex items-center justify-between px-4 py-3 bg-black text-white">
       {/*leftside options*/}
@@ -40,6 +40,7 @@ export default function Navbar() {
           <div className="w-px h-6 bg-gray-400 mr-2"></div>
           <Inbox />
         </div>
+        <SearchDropdown />
       </div>
       {/*login-signup button*/}
       <div className="flex items-center ">

@@ -8,9 +8,6 @@ import { Plus, Search, ArrowDownWideNarrow } from "lucide-react";
 import { usePlayer } from "@/context/PlayerContext";
 
 export default function Library({}) {
-  const { search } = usePlayer();
-  const [currentSong, setCurrentSong] = useState(null);
-
   const playlists = [
     {
       id: 1,
@@ -49,7 +46,7 @@ export default function Library({}) {
       console.log(error);
     }
   }
-  const [songs, setSongs] = useState([]);
+  const { songs, setSongs, search, currentSong, setCurrentSong } = usePlayer();
   const filteredSongs = songs.filter((song) => {
     return (
       song.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -95,12 +92,12 @@ export default function Library({}) {
         <div className="bg-zinc-800 flex-1 rounded-xl p-4 overflow-y-auto">
           <SongSection title="Trending Songs">
             <div className="grid grid-cols-4 gap-4 mt-4">
-              {filteredSongs.length === 0 ? (
+              {songs.length === 0 ? (
                 <p className="text-gray-400 mt-8 text-center">
                   No songs found.
                 </p>
               ) : (
-                filteredSongs.map((song) => (
+                songs.map((song) => (
                   <Songcard
                     key={song._id}
                     title={song.title}
