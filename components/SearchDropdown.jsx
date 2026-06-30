@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { usePlayer } from "@/context/PlayerContext";
 
-export default function SearchDropdown() {
+export default function SearchDropdown({ isDropdownOpen }) {
   const { songs, search, setSearch, setCurrentSong } = usePlayer();
 
-  if (!search.trim()) return null;
+  if (!search.trim() || isDropdownOpen == false) return null;
 
   const filteredSongs = songs.filter(
     (song) =>

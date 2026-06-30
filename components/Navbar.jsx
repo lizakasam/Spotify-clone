@@ -9,9 +9,24 @@ import {
 } from "lucide-react";
 import SearchDropdown from "./SearchDropdown";
 import { usePlayer } from "@/context/PlayerContext";
+import { useRef, useEffect, useState } from "react";
 
 export default function Navbar() {
   const { songs, search, setSearch, setCurrentSong } = usePlayer();
+  const dropdownRef = useRef(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  useEffect(() => {
+    function handleClick(event) {
+      if (!dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("click", handleClick);
+
+    return () => {
+      document.removeEventListener("click", handleClick);
+    };
+  }, []);
   return (
     <nav className="flex items-center justify-between px-4 py-3 bg-black text-white">
       {/*leftside options*/}
@@ -27,20 +42,28 @@ export default function Navbar() {
         </div>
       </div>
       {/*searchbar*/}
-      <div className="relative">
+      <div className="relative" ref={dropdownRef}>
         <div className="flex items-center rounded-full px-4 py-3 bg-zinc-800 w-[500px] ">
           <Search className="text-zinc-400" />
           <input
             type="text"
             placeholder="What do you want to play?"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              const songEntered = e.target.value;
+              setSearch(songEntered);
+              if (songEntered.trim()) {
+                setIsDropdownOpen(true);
+              } else {
+                setIsDropdownOpen(false);
+              }
+            }}
             className="bg-transparent outline-none ml-3 flex-1"
           ></input>
           <div className="w-px h-6 bg-gray-400 mr-2"></div>
           <Inbox />
         </div>
-        <SearchDropdown />
+        <SearchDropdown isDropdownOpen={isDropdownOpen} />
       </div>
       {/*login-signup button*/}
       <div className="flex items-center ">
