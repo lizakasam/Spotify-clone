@@ -7,8 +7,11 @@ import {
   ChevronRight,
   Ellipsis,
 } from "lucide-react";
+import SearchDropdown from "./SearchDropdown";
+import { usePlayer } from "@/context/PlayerContext";
 
-export default function Navbar({ search, setSearch }) {
+export default function Navbar() {
+  const { search, setSearch } = usePlayer();
   return (
     <nav className="flex items-center justify-between px-4 py-3 bg-black text-white">
       {/*leftside options*/}
@@ -24,17 +27,19 @@ export default function Navbar({ search, setSearch }) {
         </div>
       </div>
       {/*searchbar*/}
-      <div className="flex items-center rounded-full px-4 py-3 bg-zinc-800 w-[500px]">
-        <Search className="text-zinc-400" />
-        <input
-          type="text"
-          placeholder="What do you want to play?"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="bg-transparent outline-none ml-3 flex-1"
-        ></input>
-        <div className="w-px h-6 bg-gray-400 mr-2"></div>
-        <Inbox />
+      <div className="relative">
+        <div className="flex items-center rounded-full px-4 py-3 bg-zinc-800 w-[500px] ">
+          <Search className="text-zinc-400" />
+          <input
+            type="text"
+            placeholder="What do you want to play?"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="bg-transparent outline-none ml-3 flex-1"
+          ></input>
+          <div className="w-px h-6 bg-gray-400 mr-2"></div>
+          <Inbox />
+        </div>
       </div>
       {/*login-signup button*/}
       <div className="flex items-center ">

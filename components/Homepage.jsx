@@ -5,8 +5,10 @@ import Player from "./BottomPlayer";
 import PlaylistCard from "./PlaylistCard";
 import SongSection from "./SongSection";
 import { Plus, Search, ArrowDownWideNarrow } from "lucide-react";
+import { usePlayer } from "@/context/PlayerContext";
 
-export default function Library({ search }) {
+export default function Library({}) {
+  const { search } = usePlayer();
   const [currentSong, setCurrentSong] = useState(null);
 
   const playlists = [
