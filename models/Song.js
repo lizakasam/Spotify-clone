@@ -18,12 +18,12 @@ const SongSchema = new mongoose.Schema({
 
   audio: {
     type: String,
-    required: true,
+    default: "",
   },
 
   duration: {
     type: Number,
-    required: true,
+    default: 0,
   },
 });
 
