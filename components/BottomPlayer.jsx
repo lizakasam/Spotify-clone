@@ -11,9 +11,11 @@ import {
   MonitorSpeaker,
   Volume2,
 } from "lucide-react";
+import { usePlayer } from "@/context/PlayerContext";
 
-export default function Player({ currentSong }) {
+export default function Player() {
   const [activeRightButton, setActiveRightButton] = useState(null);
+  const { currentSong, audioRef } = usePlayer();
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -111,6 +113,7 @@ export default function Player({ currentSong }) {
           <div className="w-12 h-1 bg-white rounded-full"></div>
         </div>
       </div>
+      <audio ref={audioRef} />
     </div>
   );
 }

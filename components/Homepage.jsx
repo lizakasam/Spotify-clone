@@ -46,7 +46,8 @@ export default function Library({}) {
       console.log(error);
     }
   }
-  const { songs, setSongs, search, currentSong, setCurrentSong } = usePlayer();
+  const { songs, setSongs, search, currentSong, setCurrentSong, playSong } =
+    usePlayer();
   const filteredSongs = songs.filter((song) => {
     return (
       song.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -103,7 +104,7 @@ export default function Library({}) {
                     title={song.title}
                     artist={song.artist}
                     image={song.cover}
-                    onClick={() => setCurrentSong(song)}
+                    onClick={() => playSong(song)}
                   />
                 ))
               )}
@@ -113,7 +114,7 @@ export default function Library({}) {
       </div>
 
       <div className="fixed bottom-0 left-0 w-full z-50">
-        <Player currentSong={currentSong} />
+        <Player />
       </div>
     </div>
   );
