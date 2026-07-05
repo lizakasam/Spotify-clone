@@ -15,7 +15,14 @@ import { usePlayer } from "@/context/PlayerContext";
 
 export default function Player() {
   const [activeRightButton, setActiveRightButton] = useState(null);
-  const { currentSong, audioRef } = usePlayer();
+  const { currentSong, audioRef, currentTime, setCurrentTime } = usePlayer();
+  function formatTime(currentTime) {
+    const minutes = Math.floor(currentTime / 60);
+    const seconds = Math.floor(currentTime % 60)
+      .toString()
+      .padStart(2, "0");
+    return `${minutes}:${seconds}`;
+  }
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -67,7 +74,9 @@ export default function Player() {
         </div>
 
         <div className="w-full flex items-center gap-3">
-          <span className="text-xs text-gray-400">0:00</span>
+          <span className="text-xs text-gray-400">
+            {formatTime(currentTime)}
+          </span>
 
           <div className="flex-1 h-1 bg-zinc-600 rounded-full">
             <div className="w-0 h-1 bg-white rounded-full"></div>
@@ -113,7 +122,12 @@ export default function Player() {
           <div className="w-12 h-1 bg-white rounded-full"></div>
         </div>
       </div>
-      <audio ref={audioRef} />
+      <audio
+        ref={audioRef}
+        onTimeUpdate={() => {
+          setCurrentTime(audioRef.current.currentTime);
+        }}
+      />
     </div>
   );
 }

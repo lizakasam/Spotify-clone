@@ -19,16 +19,16 @@ export const songs = [
     title: "505",
     artist: "Arctic Monkeys",
     cover: "/covers/505.jpg",
-    audio: null,
-    duration: 0,
+    audio: "/audios/505.mp3",
+    duration: 31,
   },
 
   {
     title: "The Abyss",
     artist: "The Weeknd",
     cover: "/covers/abyss.jpg",
-    audio: null,
-    duration: 0,
+    audio: "/audios/The_Abyss.mp3",
+    duration: 30,
   },
 
   {
@@ -107,8 +107,8 @@ export const songs = [
     title: "Dark Red",
     artist: "Steve Lacy",
     cover: "/covers/dark-red.jpg",
-    audio: null,
-    duration: 0,
+    audio: "/audios/Dark_red.mp3",
+    duration: 33,
   },
   {
     title: "E85",
@@ -130,8 +130,8 @@ export const songs = [
     title: "All For Us",
     artist: "Labrinth & Zendaya",
     cover: "/covers/euphoria.jpg",
-    audio: null,
-    duration: 0,
+    audio: "/audios/All_For_Us.mp3",
+    duration: 193,
   },
 
   {
