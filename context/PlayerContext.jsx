@@ -11,20 +11,44 @@ export function PlayerProvider({ children }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   function playSong(song) {
     setCurrentSong(song);
     setIsPlaying(true);
   }
+  function togglePlayPause() {
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play();
+      setIsPlaying(true);
+    }
+  }
   useEffect(() => {
-    if (!currentSong) return;
-    if (!currentSong.audio) return;
+    if (!currentSong || !audioRef.current) return;
+
+    if (!currentSong.audio) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current.load();
+
+      setCurrentTime(0);
+      setDuration(0);
+      setIsPlaying(false);
+      return;
+    }
 
     audioRef.current.src = currentSong.audio;
-    audioRef.current.play().catch((error) => {
-      console.log(error);
+
+    audioRef.current.play().catch((err) => {
+      console.log(err);
     });
+
+    setIsPlaying(true);
   }, [currentSong]);
+
   return (
     <PlayerContext.Provider
       value={{
@@ -40,6 +64,9 @@ export function PlayerProvider({ children }) {
         audioRef,
         currentTime,
         setCurrentTime,
+        duration,
+        setDuration,
+        togglePlayPause,
       }}
     >
       {children}

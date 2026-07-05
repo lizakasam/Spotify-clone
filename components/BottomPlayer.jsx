@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import {
   Play,
+  Pause,
   SkipBack,
   SkipForward,
   Shuffle,
@@ -15,13 +16,40 @@ import { usePlayer } from "@/context/PlayerContext";
 
 export default function Player() {
   const [activeRightButton, setActiveRightButton] = useState(null);
-  const { currentSong, audioRef, currentTime, setCurrentTime } = usePlayer();
+  const {
+    currentSong,
+    audioRef,
+    currentTime,
+    setCurrentTime,
+    duration,
+    setDuration,
+    isPlaying,
+    setIsPlaying,
+    togglePlayPause,
+  } = usePlayer();
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const progressBarRef = useRef(null);
+  const [isHoveringProgress, setIsHoveringProgress] = useState(false);
+
   function formatTime(currentTime) {
     const minutes = Math.floor(currentTime / 60);
     const seconds = Math.floor(currentTime % 60)
       .toString()
       .padStart(2, "0");
     return `${minutes}:${seconds}`;
+  }
+  function handleSeek(event) {
+    const rect = progressBarRef.current.getBoundingClientRect();
+
+    const clickPosition = event.clientX - rect.left;
+
+    const percentage = clickPosition / rect.width;
+
+    const newTime = percentage * duration;
+
+    audioRef.current.currentTime = newTime;
+
+    setCurrentTime(newTime);
   }
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
@@ -59,8 +87,20 @@ export default function Player() {
             className="text-gray-400 hover:text-white cursor-pointer hover:scale-105 transition"
           />
 
-          <button className="bg-white p-2  hover:scale-105 transition rounded-full">
-            <Play fill="black" size={18} strokeWidth={0} className="ml-[1px]" />
+          <button
+            onClick={togglePlayPause}
+            className="bg-white p-2  hover:scale-105 transition rounded-full"
+          >
+            {isPlaying ? (
+              <Pause fill="black" size={18} strokeWidth={0} />
+            ) : (
+              <Play
+                fill="black"
+                size={18}
+                strokeWidth={0}
+                className="ml-[1px]"
+              />
+            )}
           </button>
 
           <SkipForward
@@ -78,11 +118,32 @@ export default function Player() {
             {formatTime(currentTime)}
           </span>
 
-          <div className="flex-1 h-1 bg-zinc-600 rounded-full">
-            <div className="w-0 h-1 bg-white rounded-full"></div>
+          <div
+            ref={progressBarRef}
+            onClick={handleSeek}
+            onMouseEnter={() => setIsHoveringProgress(true)}
+            onMouseLeave={() => setIsHoveringProgress(false)}
+            className={`flex-1 rounded-full bg-zinc-600 cursor-pointer transition-all duration-150 ${
+              isHoveringProgress ? "h-1.5" : "h-1"
+            }`}
+          >
+            <div
+              className={`relative rounded-full transition-all duration-150 ${
+                isHoveringProgress ? "bg-[#1DB954] h-1.5" : "bg-white h-1"
+              }`}
+              style={{
+                width: `${progress}%`,
+              }}
+            >
+              {isHoveringProgress && (
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 bg-white rounded-full shadow-md"></div>
+              )}
+            </div>
           </div>
 
-          <span className="text-[11px] text-gray-400">0:00</span>
+          <span className="text-[11px] text-gray-400">
+            {formatTime(duration)}
+          </span>
         </div>
       </div>
 
@@ -126,6 +187,9 @@ export default function Player() {
         ref={audioRef}
         onTimeUpdate={() => {
           setCurrentTime(audioRef.current.currentTime);
+        }}
+        onLoadedMetadata={() => {
+          setDuration(audioRef.current.duration);
         }}
       />
     </div>
