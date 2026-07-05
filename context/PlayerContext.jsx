@@ -12,6 +12,7 @@ export function PlayerProvider({ children }) {
   const audioRef = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
 
   function playSong(song) {
     setCurrentSong(song);
@@ -67,6 +68,8 @@ export function PlayerProvider({ children }) {
         duration,
         setDuration,
         togglePlayPause,
+        volume,
+        setVolume,
       }}
     >
       {children}

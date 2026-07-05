@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import {
   Play,
@@ -26,10 +26,16 @@ export default function Player() {
     isPlaying,
     setIsPlaying,
     togglePlayPause,
+    volume,
+    setVolume,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
   const [isHoveringProgress, setIsHoveringProgress] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const volumeBarRef = useRef(null);
+  const [isHoveringVolume, setIsHoveringVolume] = useState(false);
+  const volumePercentage = volume * 100;
 
   function formatTime(currentTime) {
     const minutes = Math.floor(currentTime / 60);
@@ -43,7 +49,7 @@ export default function Player() {
 
     const clickPosition = event.clientX - rect.left;
 
-    const percentage = clickPosition / rect.width;
+    const percentage = Math.max(0, Math.min(clickPosition / rect.width, 1));
 
     const newTime = percentage * duration;
 
@@ -51,6 +57,40 @@ export default function Player() {
 
     setCurrentTime(newTime);
   }
+  function handleVolume(event) {
+    const rect = volumeBarRef.current.getBoundingClientRect();
+
+    const clickPosition = event.clientX - rect.left;
+
+    const percentage = Math.max(0, Math.min(clickPosition / rect.width, 1));
+
+    audioRef.current.volume = percentage;
+
+    setVolume(percentage);
+  }
+  function handleMouseDown(event) {
+    setIsDragging(true);
+    handleSeek(event);
+  }
+  useEffect(() => {
+    if (!isDragging) return;
+
+    function handleMouseMove(event) {
+      handleSeek(event);
+    }
+
+    function handleMouseUp() {
+      setIsDragging(false);
+    }
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging]);
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -129,15 +169,20 @@ export default function Player() {
           >
             <div
               className={`relative rounded-full transition-all duration-150 ${
-                isHoveringProgress ? "bg-[#1DB954] h-1.5" : "bg-white h-1"
+                isHoveringProgress || isDragging
+                  ? "bg-[#1DB954] h-1.5"
+                  : "bg-white h-1"
               }`}
               style={{
                 width: `${progress}%`,
               }}
             >
-              {isHoveringProgress && (
-                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 bg-white rounded-full shadow-md"></div>
-              )}
+              <div
+                className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2
+  w-3 h-3 bg-white rounded-full shadow-md
+  transition-all duration-150
+  ${isHoveringProgress ? "opacity-100 scale-100" : "opacity-0 scale-0"}`}
+              />
             </div>
           </div>
 
@@ -179,8 +224,28 @@ export default function Player() {
           className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
         />
 
-        <div className="w-24 h-1 bg-zinc-700 rounded-full">
-          <div className="w-12 h-1 bg-white rounded-full"></div>
+        <div
+          ref={volumeBarRef}
+          onClick={handleVolume}
+          onMouseEnter={() => setIsHoveringVolume(true)}
+          onMouseLeave={() => setIsHoveringVolume(false)}
+          className={`w-24 rounded-full bg-zinc-700 cursor-pointer transition-all duration-150 ${
+            isHoveringVolume ? "h-1.5" : "h-1"
+          }`}
+        >
+          <div
+            className={`relative rounded-full transition-all duration-150 ${
+              isHoveringVolume ? "bg-[#1DB954] h-1.5" : "bg-white h-1"
+            }`}
+            style={{ width: `${volumePercentage}%` }}
+          >
+            <div
+              className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2
+      w-3 h-3 bg-white rounded-full shadow-md transition-all duration-150 ${
+        isHoveringVolume ? "opacity-100 scale-100" : "opacity-0 scale-0"
+      }`}
+            />
+          </div>
         </div>
       </div>
       <audio
