@@ -28,6 +28,8 @@ export default function Player() {
     togglePlayPause,
     volume,
     setVolume,
+    nextSong,
+    previousSong,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
@@ -123,6 +125,7 @@ export default function Player() {
             className="text-gray-400 hover:text-white cursor-pointer"
           />
           <SkipBack
+            onClick={previousSong}
             size={20}
             className="text-gray-400 hover:text-white cursor-pointer hover:scale-105 transition"
           />
@@ -144,6 +147,7 @@ export default function Player() {
           </button>
 
           <SkipForward
+            onClick={nextSong}
             size={20}
             className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
           />
@@ -256,6 +260,7 @@ export default function Player() {
         onLoadedMetadata={() => {
           setDuration(audioRef.current.duration);
         }}
+        onEnded={nextSong}
       />
     </div>
   );

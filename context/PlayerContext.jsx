@@ -50,6 +50,37 @@ export function PlayerProvider({ children }) {
     setIsPlaying(true);
   }, [currentSong]);
 
+  function nextSong() {
+    if (songs.length === 0 || !currentSong) return;
+
+    const currentIndex = songs.findIndex(
+      (song) => song._id === currentSong._id,
+    );
+
+    let nextIndex = currentIndex;
+
+    do {
+      nextIndex = (nextIndex + 1) % songs.length;
+    } while (!songs[nextIndex].audio);
+
+    playSong(songs[nextIndex]);
+  }
+
+  function previousSong() {
+    if (songs.length === 0 || !currentSong) return;
+
+    const currentIndex = songs.findIndex(
+      (song) => song._id === currentSong._id,
+    );
+
+    let previousIndex = currentIndex;
+
+    do {
+      previousIndex = (previousIndex - 1 + songs.length) % songs.length;
+    } while (!songs[previousIndex].audio);
+
+    playSong(songs[previousIndex]);
+  }
   return (
     <PlayerContext.Provider
       value={{
@@ -70,6 +101,8 @@ export function PlayerProvider({ children }) {
         togglePlayPause,
         volume,
         setVolume,
+        nextSong,
+        previousSong,
       }}
     >
       {children}
