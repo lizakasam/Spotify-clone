@@ -11,6 +11,8 @@ import {
   ListMusic,
   MonitorSpeaker,
   Volume2,
+  VolumeX,
+  Volume1,
 } from "lucide-react";
 import { usePlayer } from "@/context/PlayerContext";
 
@@ -93,6 +95,33 @@ export default function Player() {
       window.removeEventListener("mouseup", handleMouseUp);
     };
   }, [isDragging]);
+
+  function renderVolumeIcon() {
+    if (volume === 0) {
+      return (
+        <VolumeX
+          size={18}
+          className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
+        />
+      );
+    }
+
+    if (volume < 0.5) {
+      return (
+        <Volume1
+          size={18}
+          className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
+        />
+      );
+    }
+
+    return (
+      <Volume2
+        size={18}
+        className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
+      />
+    );
+  }
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -223,10 +252,7 @@ export default function Player() {
               : "text-gray-400 hover:text-white hover:scale-105 transition "
           }`}
         />
-        <Volume2
-          size={18}
-          className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
-        />
+        {renderVolumeIcon()}
 
         <div
           ref={volumeBarRef}
