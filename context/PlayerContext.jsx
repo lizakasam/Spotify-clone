@@ -14,6 +14,7 @@ export function PlayerProvider({ children }) {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [previousVolume, setPreviousVolume] = useState(1);
+  const [repeatMode, setRepeatMode] = useState(0);
 
   function playSong(song) {
     setCurrentSong(song);
@@ -124,6 +125,40 @@ export function PlayerProvider({ children }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isPlaying, currentSong, songs]);
+  {
+    /*Repeat songs or playlist*/
+  }
+  function toggleRepeat() {
+    setRepeatMode((prev) => (prev + 1) % 3);
+  }
+  function handleSongEnd() {
+    if (songs.length === 0 || !currentSong) return;
+
+    const currentIndex = songs.findIndex(
+      (song) => song._id === currentSong._id,
+    );
+
+    // Repeat One
+    if (repeatMode === 2) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play();
+      return;
+    }
+
+    // Repeat Playlist
+    if (repeatMode === 1) {
+      nextSong();
+      return;
+    }
+
+    // Repeat Off
+    if (currentIndex === songs.length - 1) {
+      setIsPlaying(false);
+      return;
+    }
+
+    nextSong();
+  }
   return (
     <PlayerContext.Provider
       value={{
@@ -149,6 +184,9 @@ export function PlayerProvider({ children }) {
         previousVolume,
         setPreviousVolume,
         toggleMute,
+        repeatMode,
+        toggleRepeat,
+        handleSongEnd,
       }}
     >
       {children}

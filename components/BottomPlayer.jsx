@@ -33,6 +33,9 @@ export default function Player() {
     nextSong,
     previousSong,
     toggleMute,
+    repeatMode,
+    toggleRepeat,
+    handleSongEnd,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
@@ -187,10 +190,22 @@ export default function Player() {
             size={20}
             className="text-gray-400 hover:text-white hover:scale-105 transition cursor-pointer"
           />
-          <Repeat
-            size={16}
-            className="text-gray-600 hover:text-white cursor-pointer"
-          />
+          <div onClick={toggleRepeat} className="relative cursor-pointer">
+            <Repeat
+              size={16}
+              className={
+                repeatMode === 0
+                  ? "text-gray-500 hover:text-white"
+                  : "text-green-500"
+              }
+            />
+
+            {repeatMode === 2 && (
+              <span className="absolute -bottom-1 -right-1 text-[8px] font-bold text-green-500">
+                1
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="w-full flex items-center gap-3">
@@ -293,7 +308,7 @@ export default function Player() {
         onLoadedMetadata={() => {
           setDuration(audioRef.current.duration);
         }}
-        onEnded={nextSong}
+        onEnded={handleSongEnd}
       />
     </div>
   );
