@@ -32,6 +32,7 @@ export default function Player() {
     setVolume,
     nextSong,
     previousSong,
+    toggleMute,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
@@ -40,7 +41,9 @@ export default function Player() {
   const volumeBarRef = useRef(null);
   const [isHoveringVolume, setIsHoveringVolume] = useState(false);
   const volumePercentage = volume * 100;
-
+  {
+    /*Playbar handling fnctns*/
+  }
   function formatTime(currentTime) {
     const minutes = Math.floor(currentTime / 60);
     const seconds = Math.floor(currentTime % 60)
@@ -60,6 +63,9 @@ export default function Player() {
     audioRef.current.currentTime = newTime;
 
     setCurrentTime(newTime);
+  }
+  {
+    /*Volume controls*/
   }
   function handleVolume(event) {
     const rect = volumeBarRef.current.getBoundingClientRect();
@@ -122,6 +128,7 @@ export default function Player() {
       />
     );
   }
+
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -252,7 +259,7 @@ export default function Player() {
               : "text-gray-400 hover:text-white hover:scale-105 transition "
           }`}
         />
-        {renderVolumeIcon()}
+        <div onClick={toggleMute}>{renderVolumeIcon()}</div>
 
         <div
           ref={volumeBarRef}

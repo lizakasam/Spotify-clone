@@ -13,6 +13,7 @@ export function PlayerProvider({ children }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
+  const [previousVolume, setPreviousVolume] = useState(1);
 
   function playSong(song) {
     setCurrentSong(song);
@@ -81,6 +82,48 @@ export function PlayerProvider({ children }) {
 
     playSong(songs[previousIndex]);
   }
+  function toggleMute() {
+    if (volume === 0) {
+      audioRef.current.volume = previousVolume;
+      setVolume(previousVolume);
+    } else {
+      setPreviousVolume(volume);
+      audioRef.current.volume = 0;
+      setVolume(0);
+    }
+  }
+  {
+    /*Keyboard control*/
+  }
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.target.tagName === "INPUT") return;
+
+      switch (event.key) {
+        case " ":
+          event.preventDefault();
+          togglePlayPause();
+          break;
+
+        case "ArrowRight":
+          nextSong();
+          break;
+
+        case "ArrowLeft":
+          previousSong();
+          break;
+
+        default:
+          break;
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isPlaying, currentSong, songs]);
   return (
     <PlayerContext.Provider
       value={{
@@ -103,6 +146,9 @@ export function PlayerProvider({ children }) {
         setVolume,
         nextSong,
         previousSong,
+        previousVolume,
+        setPreviousVolume,
+        toggleMute,
       }}
     >
       {children}
