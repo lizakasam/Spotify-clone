@@ -15,6 +15,7 @@ export function PlayerProvider({ children }) {
   const [volume, setVolume] = useState(1);
   const [previousVolume, setPreviousVolume] = useState(1);
   const [repeatMode, setRepeatMode] = useState(0);
+  const [isShuffle, setIsShuffle] = useState(false);
 
   function playSong(song) {
     setCurrentSong(song);
@@ -58,6 +59,23 @@ export function PlayerProvider({ children }) {
     const currentIndex = songs.findIndex(
       (song) => song._id === currentSong._id,
     );
+
+    if (isShuffle) {
+      const playableSongs = songs.filter((song) => song.audio);
+
+      if (playableSongs.length <= 1) {
+        return;
+      }
+
+      let randomIndex = Math.floor(Math.random() * songs.length);
+
+      while (randomIndex === currentIndex || !songs[randomIndex].audio) {
+        randomIndex = Math.floor(Math.random() * songs.length);
+      }
+
+      playSong(songs[randomIndex]);
+      return;
+    }
 
     let nextIndex = currentIndex;
 
@@ -159,6 +177,13 @@ export function PlayerProvider({ children }) {
 
     nextSong();
   }
+
+  {
+    /*Shuffle */
+  }
+  function toggleShuffle() {
+    setIsShuffle((prev) => !prev);
+  }
   return (
     <PlayerContext.Provider
       value={{
@@ -187,6 +212,9 @@ export function PlayerProvider({ children }) {
         repeatMode,
         toggleRepeat,
         handleSongEnd,
+        isShuffle,
+        setIsShuffle,
+        toggleShuffle,
       }}
     >
       {children}

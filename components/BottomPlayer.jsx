@@ -36,6 +36,8 @@ export default function Player() {
     repeatMode,
     toggleRepeat,
     handleSongEnd,
+    toggleShuffle,
+    isShuffle,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
@@ -160,8 +162,11 @@ export default function Player() {
       <div className="w-[40%] flex flex-col items-center justify-center">
         <div className="flex items-center gap-5 mb-2">
           <Shuffle
+            onClick={toggleShuffle}
             size={16}
-            className="text-gray-400 hover:text-white cursor-pointer"
+            className={`cursor-pointer ${
+              isShuffle ? "text-green-500" : "text-gray-500 hover:text-white"
+            }`}
           />
           <SkipBack
             onClick={previousSong}
