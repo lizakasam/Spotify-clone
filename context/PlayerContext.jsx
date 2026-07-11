@@ -16,6 +16,7 @@ export function PlayerProvider({ children }) {
   const [previousVolume, setPreviousVolume] = useState(1);
   const [repeatMode, setRepeatMode] = useState(0);
   const [isShuffle, setIsShuffle] = useState(false);
+  const [likedSongs, setLikedSongs] = useState([]);
 
   function playSong(song) {
     setCurrentSong(song);
@@ -184,6 +185,17 @@ export function PlayerProvider({ children }) {
   function toggleShuffle() {
     setIsShuffle((prev) => !prev);
   }
+
+  function toggleLike(song) {
+    const isLiked = likedSongs.some((likedSong) => likedSong._id === song._id);
+    if (isLiked) {
+      setLikedSongs(
+        likedSongs.filter((likedSong) => likedSong._id !== song._id),
+      );
+    } else {
+      setLikedSongs([...likedSongs, song]);
+    }
+  }
   return (
     <PlayerContext.Provider
       value={{
@@ -215,6 +227,9 @@ export function PlayerProvider({ children }) {
         isShuffle,
         setIsShuffle,
         toggleShuffle,
+        likedSongs,
+        setLikedSongs,
+        toggleLike,
       }}
     >
       {children}

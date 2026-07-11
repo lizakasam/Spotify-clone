@@ -13,6 +13,9 @@ import {
   Volume2,
   VolumeX,
   Volume1,
+  CirclePlus,
+  CircleCheck,
+  Check,
 } from "lucide-react";
 import { usePlayer } from "@/context/PlayerContext";
 
@@ -38,6 +41,9 @@ export default function Player() {
     handleSongEnd,
     toggleShuffle,
     isShuffle,
+    likedSongs,
+    setLikedSongs,
+    toggleLike,
   } = usePlayer();
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
   const progressBarRef = useRef(null);
@@ -134,6 +140,9 @@ export default function Player() {
     );
   }
 
+  const isLiked = currentSong
+    ? likedSongs.some((song) => song._id === currentSong._id)
+    : false;
   return (
     <div className="h-24 bg-black border-t border-zinc-800 px-4 flex items-center justify-between text-white">
       {/* Song details */}
@@ -148,9 +157,27 @@ export default function Player() {
               className="rounded-md"
             />
 
-            <div className="leading-tight">
-              <p className="text-sm font-semibold">{currentSong.title}</p>
-              <p className="text-xs text-gray-400">{currentSong.artist}</p>
+            <div className="flex items-center gap-3">
+              <div className="leading-tight">
+                <p className="text-sm font-semibold">{currentSong.title}</p>
+                <p className="text-xs text-gray-400">{currentSong.artist}</p>
+              </div>
+
+              <button
+                onClick={() => toggleLike(currentSong)}
+                className="transition-transform hover:scale-110"
+              >
+                {isLiked ? (
+                  <div className="w-[18px] h-[18px] rounded-full bg-[#1DB954] flex items-center justify-center">
+                    <Check size={12} strokeWidth={3} className="text-black" />
+                  </div>
+                ) : (
+                  <CirclePlus
+                    size={18}
+                    className="text-gray-400 hover:text-white"
+                  />
+                )}
+              </button>
             </div>
           </>
         ) : (
